@@ -4,8 +4,7 @@ description: Update GitHub info from blog sources and create a pull request for 
 emoji: 📰
 
 on:
-  schedule:
-    - cron: '0 0 * * *'  # Daily at midnight UTC
+  schedule: daily
   workflow_dispatch: {}
 
 permissions:
@@ -24,8 +23,12 @@ tools:
   github:
     mode: gh-proxy
     toolsets: [default]
+  edit:
+  web-fetch:
 
-engine: copilot-sdk
+engine:
+  id: copilot
+  copilot-sdk: true
 
 safe-outputs:
   create-pull-request:
@@ -42,39 +45,38 @@ safe-outputs:
 
 # Update GitHub Info
 
-You are an AI agent helping maintain a website with GitHub guidance content.
+Update Mona's website with concise, practical GitHub guidance based on current
+official GitHub sources. Keep the agent job read-only; use the configured
+safe output for the only write operation.
 
 ## Your Task
 
-Review GitHub's official sources and update the website's GitHub info based on latest announcements and documentation.
+Review the latest official GitHub sources and update the website's GitHub info
+only when there is a meaningful, developer-focused update.
 
 ## Steps
 
-1. **Read repository guidelines**: First, read `notes/mona-notes.md` to understand the editorial guidelines and style expectations.
+1. Read `notes/mona-notes.md` first and follow its editorial guidelines.
 
-2. **Fetch latest content**: 
-   - Fetch https://github.blog/latest/ to get the latest GitHub blog posts
-   - Fetch https://github.blog/changelog/ to get the GitHub changelog updates
+2. Use web fetch to read:
+   - https://github.blog/latest/
+   - https://github.blog/changelog/
 
-3. **Analyze the fetched content**: Look for practical, developer-focused content that aligns with Mona's editorial angle (GitHub collaboration basics, GitHub Copilot, GitHub Actions, and recent blog/changelog stories).
+3. Review the current structure of `site/content/github-info.md`. Select only
+   practical updates aligned with Mona's editorial angle: GitHub collaboration,
+   GitHub Copilot, GitHub Actions, and useful recent announcements.
 
-4. **Update the content file**: 
-   - Review `site/content/github-info.md` to understand the current structure
-   - Identify what practical GitHub information from the latest sources is worth adding or updating
-   - Update `site/content/github-info.md` with new sections that highlight recent and relevant GitHub announcements
-   - Keep updates short, practical, and actionable
-   - Always mention the source (GitHub Blog or GitHub Changelog) when referencing changes
+4. If meaningful updates exist, edit only `site/content/github-info.md`.
+   Keep additions short, practical, and actionable. Mention whether each item
+   comes from the GitHub Blog or GitHub Changelog.
 
-5. **Create a pull request**: 
-   - If you've made meaningful updates, create a pull request with the changes for Mona to review
-   - Use a clear, descriptive PR title that explains what GitHub info was updated
-   - Include in the PR body which sources were checked and why these updates were included
-   - If no meaningful updates are needed, return `noop`
+5. If you edited the file, use `create-pull-request` to open a draft PR for
+   Mona. Use a clear title and explain which sources were checked and why the
+   updates were included. Do not write directly to `main`.
 
 ## Guidelines
 
-- Keep all updates short and practical
-- Focus on content that helps developers learn GitHub faster
-- Always mention the source (GitHub Blog or Changelog) when making changes
-- Ensure changes are submitted through a pull request for Mona's review before going live
-- Do not make changes if there are no new, relevant updates to add
+- Do not modify any file other than `site/content/github-info.md`.
+- Do not make changes when there are no new, relevant updates.
+- If there is no meaningful update, the evidence is insufficient, or a
+  matching change is already present, call `noop` with a brief reason.
