@@ -18,6 +18,7 @@ network:
   allowed:
     - github.com
     - github.blog
+    - awesome-copilot.github.com
 
 tools:
   github:
@@ -61,10 +62,12 @@ only when there is a meaningful, developer-focused update.
 2. Use web fetch to read:
    - https://github.blog/latest/
    - https://github.blog/changelog/
+   - https://awesome-copilot.github.com/workflows/
 
 3. Review the current structure of `site/content/github-info.md`. Select only
    practical updates aligned with Mona's editorial angle: GitHub collaboration,
-   GitHub Copilot, GitHub Actions, and useful recent announcements.
+   GitHub Copilot, GitHub Actions, Awesome Copilot workflows, and useful recent
+   announcements.
 
 4. If meaningful updates exist, edit only `site/content/github-info.md`.
    Keep additions short, practical, and actionable. Mention whether each item
